@@ -91,6 +91,7 @@ forms just to see what you're getting:
 .. code:: python
 
   # macro_module.py
+  from macropy.core import real_repr, unparse
   from macropy.core.macros import Macros
 
   macros = Macros()
@@ -128,6 +129,7 @@ with a new tree, for example:
 .. code:: python
 
   # macro_module.py
+  from ast import Num
   from macropy.core.macros import Macros
 
   macros = Macros()
@@ -144,6 +146,7 @@ with the square of itself:
 .. code:: python
 
   # macro_module.py
+  from ast import BinOp, Mult
   from macropy.core.macros import Macros
 
   macros = Macros()
@@ -171,6 +174,7 @@ useful. Doing so manually is quite a pain:
 .. code:: python
 
   # macro_module.py
+  from ast import Add, BinOp, Lambda, Load, Mult, Name, Num, Param, arguments
   from macropy.core.macros import Macros
 
   macros = Macros()
@@ -312,6 +316,7 @@ attempt may be:
 
   # macro_module.py
 
+  from ast import BinOp, BoolOp, List, Name, UnaryOp
   from macropy.core.macros import Macros
 
   macros = Macros()
@@ -348,7 +353,10 @@ class to do this for you:
 .. code:: python
 
   # macro_module.py
+  from ast import Name
+  from macropy.core import unparse
   from macropy.core.macros import Macros
+  from macropy.core.walkers import Walker
 
   macros = Macros()
 
@@ -410,8 +418,10 @@ list which you can extract by using ``recurse_collect`` instead of
 
 .. code:: python
 
+  from ast import Name
   from macropy.core.macros import Macros
   from macropy.core.quotes import macros, q, u
+  from macropy.core.walkers import Walker
 
   macros = Macros()
 
@@ -443,8 +453,11 @@ everything in a ``lambda``, set the arguments properly:
 
 .. code:: python
 
+  from ast import Name
+  from macropy.core import unparse
   from macropy.core.macros import Macros
   from macropy.core.quotes import macros, q, u, ast_literal
+  from macropy.core.walkers import Walker
 
   _ = None  # makes IDE happy
 
